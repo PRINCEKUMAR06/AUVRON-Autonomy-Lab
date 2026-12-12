@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AutonomySimulation } from '../src/simulation.js';
+import { AutonomySimulation } from './simulation.js';
 
 function runScenario(name, seconds = 30) {
   const sim = new AutonomySimulation(name);
