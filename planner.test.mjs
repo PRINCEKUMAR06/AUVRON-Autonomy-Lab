@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chooseLane } from '../src/planner.js';
+import { chooseLane } from './planner.js';
 
 test('keeps current lane when the forward corridor is clear', () => {
   const result = chooseLane({ currentLane: 1, actors: [{ id: 'V1', lane: 0, distanceM: 20 }], laneCount: 3 });
