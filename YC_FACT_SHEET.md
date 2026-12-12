@@ -10,7 +10,7 @@ Use these facts as the current truth unless they are updated with evidence.
 - Validation included: planner unit tests and four 30-second simulation scenario tests.
 - Claims not supported: real object detection, camera perception, LiDAR/radar fusion, physics-accurate vehicle dynamics, physical-vehicle tests, public-road autonomy, customers, revenue, production deployment or safety certification.
 - Founder status: solo founder; technical co-founder not yet recruited.
-- Repository status: not yet published to GitHub.
+- Repository status: public GitHub repository at https://github.com/PRINCEKUMAR06/AUVRON-Autonomy-Lab; version 0.1.0 files are stored at the repository root.
 - Relocation status: San Francisco relocation requires arrangements.
 
 ## What the application may accurately say
