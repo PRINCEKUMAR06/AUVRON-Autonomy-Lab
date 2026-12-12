@@ -225,8 +225,8 @@ function updateUI() {
   $('collisionChip').textContent = sim.collisionCount ? 'IMPACT' : 'NO IMPACT';
   $('collisionChip').className = `metric-chip ${sim.collisionCount ? 'red' : 'green'}`;
 
-  $('systemMode').textContent = sim.running ? 'AUTONOMOUS' : 'STANDBY';
-  $('systemStateText').textContent = sim.running ? 'Planner and virtual sensors active' : 'Ready for scenario execution';
+  $('systemMode').textContent = sim.running ? 'SIMULATION' : 'STANDBY';
+  $('systemStateText').textContent = sim.running ? 'Simulation running; actors and observations are synthetic' : 'Ready for scenario execution';
   $('simClock').textContent = `T+${formatClock(sim.elapsed)}`;
   $('runStatus').textContent = sim.running ? 'RUNNING' : sim.elapsed > 0 ? 'PAUSED' : 'IDLE';
   $('runIndicator').classList.toggle('active', sim.running);
