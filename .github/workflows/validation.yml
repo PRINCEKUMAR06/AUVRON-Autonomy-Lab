@@ -48,40 +48,7 @@ jobs:
             if curl --fail --silent http://127.0.0.1:8000/ > /dev/null; then break; fi
             sleep 1
           done
-          curl --fail --silent --output /dev/null http://127.0.0.1:8000/styles.css
-          curl --fail --silent --output /dev/null http://127.0.0.1:8000/main.js
-          curl --fail --silent --output /dev/null http://127.0.0.1:8000/simulation.js
-          curl --fail --silent --output /dev/null http://127.0.0.1:8000/planner.js
-          curl --fail --silent --output /dev/null http://127.0.0.1:8000/auvron-mark.svg
+          for path in index.html styles.css main.js simulation.js planner.js auvron-mark.svg; do
+            curl --fail --silent --output /dev/null "http://127.0.0.1:8000/$path"
+          done
           node browser-smoke.mjs
-
-  deploy-pages:
-    needs: test-and-check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Stage static application
-        run: |
-          mkdir -p dist
-          cp index.html styles.css main.js simulation.js planner.js auvron-mark.svg dist/
-          touch dist/.nojekyll
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
