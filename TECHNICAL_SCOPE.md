@@ -9,7 +9,7 @@
 - Deterministic lane-selection policy with cruise, lane-change, reduce-speed and safe-stop actions.
 - Event log and basic simulation counters.
 - JSON run-report export.
-- Four unit tests for the lane-selection policy.
+- Eight automated tests: four lane-selection unit tests and four 30-second synthetic scenario regression tests.
 
 ## Not implemented / not demonstrated
 
