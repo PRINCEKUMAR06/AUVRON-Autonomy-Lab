@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080d17" />
+  <meta name="description" content="AUVRON Autonomy Lab — a browser-based autonomous mobility simulation and validation prototype." />
+  <title>AUVRON Autonomy Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/auvron-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AUVRON Autonomy Lab home">
+        <img src="./assets/auvron-mark.svg" alt="" class="brand-mark" />
+        <span class="brand-word">AUVRON</span>
+        <span class="brand-divider"></span>
+        <span class="brand-product">AUTONOMY LAB</span>
+      </a>
+      <div class="topbar-right">
+        <span class="environment-tag"><span class="live-dot"></span> SIMULATION ENVIRONMENT</span>
+        <span class="build-tag">PRE-ALPHA <b>0.1.0</b></span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-row">
+        <div>
+          <div class="eyebrow">AUTONOMOUS MOBILITY · RESEARCH PROTOTYPE</div>
+          <h1>Make every decision <span>observable.</span></h1>
+          <p class="hero-copy">A simulation-first workspace for testing perception signals, lane selection and safety behaviour in controlled driving scenarios.</p>
+        </div>
+        <div class="hero-state">
+          <span class="state-label">SYSTEM MODE</span>
+          <strong><span class="status-pulse"></span><span id="systemMode">AUTONOMOUS</span></strong>
+          <span class="state-sub" id="systemStateText">Ready for scenario execution</span>
+        </div>
+      </section>
+
+      <section class="metric-grid" aria-label="Live system metrics">
+        <article class="metric-card"><div class="metric-head"><span>VEHICLE SPEED</span><span class="metric-icon">↗</span></div><div class="metric-value"><strong id="speedValue">0</strong><small>km/h</small></div><div class="metric-foot"><span class="metric-note">Commanded speed</span><span id="speedState" class="metric-chip neutral">STANDBY</span></div></article>
+        <article class="metric-card"><div class="metric-head"><span>DETECTIONS</span><span class="metric-icon">◎</span></div><div class="metric-value"><strong id="detectionValue">0</strong><small>objects</small></div><div class="metric-foot"><span class="metric-note">Within sensor range</span><span class="metric-chip cyan">SIMULATED</span></div></article>
+        <article class="metric-card"><div class="metric-head"><span>NEAREST HAZARD</span><span class="metric-icon">⌁</span></div><div class="metric-value"><strong id="distanceValue">—</strong><small>m</small></div><div class="metric-foot"><span class="metric-note">Forward corridor</span><span id="hazardChip" class="metric-chip neutral">CLEAR</span></div></article>
+        <article class="metric-card"><div class="metric-head"><span>COLLISIONS</span><span class="metric-icon">◇</span></div><div class="metric-value"><strong id="collisionValue">0</strong><small>events</small></div><div class="metric-foot"><span class="metric-note">Current run</span><span id="collisionChip" class="metric-chip green">NO IMPACT</span></div></article>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel simulation-panel">
+          <div class="panel-header">
+            <div><div class="panel-kicker">01 / ENVIRONMENT</div><h2>Scenario simulation</h2></div>
+            <div class="panel-actions"><span class="coordinate-tag" id="simClock">T+00:00</span><span class="run-indicator"><i id="runIndicator"></i><span id="runStatus">IDLE</span></span></div>
+          </div>
+          <div class="sim-toolbar">
+            <label class="select-wrap"><span>SCENARIO</span><select id="scenarioSelect"><option value="highway">Highway obstacle</option><option value="urban">Urban crossing</option><option value="blocked">Road blocked</option><option value="dense">Dense traffic</option></select></label>
+            <div class="toolbar-buttons"><button id="resetBtn" class="button button-quiet" type="button">↺ Reset</button><button id="runBtn" class="button button-primary" type="button"><span id="runButtonIcon">▶</span> <span id="runButtonText">Start simulation</span></button></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="simCanvas" width="960" height="560" aria-label="Top-down autonomous driving simulation. AUVRON vehicle navigates a three-lane road and responds to simulated traffic hazards."></canvas>
+            <div class="canvas-legend"><span><i class="legend-ego"></i> AUVRON EGO</span><span><i class="legend-detected"></i> DETECTED OBJECT</span><span><i class="legend-path"></i> PLANNED PATH</span><span><i class="legend-sensor"></i> SENSOR RANGE</span></div>
+            <div class="canvas-watermark">AUVRON / SIM-01</div>
+          </div>
+          <div class="sim-footer"><div class="scenario-description"><span class="footer-label">SCENARIO OBJECTIVE</span><p id="scenarioDescription">Detect a slower vehicle ahead and make a safe lane change when an adjacent lane is available.</p></div><div class="sim-run-meta"><div><span class="footer-label">SIMULATION TIME</span><strong id="elapsedValue">00:00</strong></div><div><span class="footer-label">ROUTE PROGRESS</span><strong id="progressValue">0%</strong></div></div></div>
+        </article>
+
+        <aside class="side-column">
+          <article class="panel decision-panel">
+            <div class="panel-header compact"><div><div class="panel-kicker">02 / AUTONOMY</div><h2>Decision monitor</h2></div><span class="monitor-icon">⌘</span></div>
+            <div class="decision-main"><div class="decision-label">CURRENT ACTION</div><strong id="actionValue">WAITING</strong><p id="actionReason">Start a scenario to observe the planner's decisions.</p></div>
+            <div class="decision-list">
+              <div class="decision-row"><span>Target lane</span><strong id="targetLaneValue">—</strong></div>
+              <div class="decision-row"><span>Safety state</span><strong id="safetyValue" class="text-green">NOMINAL</strong></div>
+              <div class="decision-row"><span>Planner cycle</span><strong id="plannerCycleValue">0 Hz</strong></div>
+              <div class="decision-row"><span>Tracked actors</span><strong id="trackedValue">0</strong></div>
+            </div>
+          </article>
+
+          <article class="panel sensor-panel">
+            <div class="panel-header compact"><div><div class="panel-kicker">03 / PERCEPTION</div><h2>Sensor observations</h2></div><span class="sensor-badge">VIRTUAL</span></div>
+            <div class="sensor-bars">
+              <div class="sensor-row"><div class="sensor-row-head"><span>CAMERA / OBJECTS</span><strong id="cameraCount">0</strong></div><div class="bar-track"><i id="cameraBar" style="width:0%"></i></div></div>
+              <div class="sensor-row"><div class="sensor-row-head"><span>FORWARD RADAR</span><strong id="radarState">CLEAR</strong></div><div class="bar-track"><i id="radarBar" style="width:0%"></i></div></div>
+              <div class="sensor-row"><div class="sensor-row-head"><span>TRACK CONFIDENCE</span><strong id="confidenceValue">—</strong></div><div class="bar-track"><i id="confidenceBar" style="width:0%"></i></div></div>
+            </div>
+            <div class="object-table-wrap"><div class="table-title">DETECTED ACTORS <span id="actorCountLabel">0 RECORDS</span></div><table><thead><tr><th>CLASS</th><th>LANE</th><th>DIST.</th><th>STATE</th></tr></thead><tbody id="actorTable"><tr><td colspan="4" class="empty-cell">No active detections</td></tr></tbody></table></div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel chart-panel"><div class="panel-header compact"><div><div class="panel-kicker">04 / TELEMETRY</div><h2>Speed profile</h2></div><span class="chart-unit">KM/H</span></div><div class="chart-area"><canvas id="speedChart" width="720" height="170" aria-label="Speed history chart"></canvas></div><div class="chart-axis"><span>START</span><span>RECENT</span></div></article>
+        <article class="panel events-panel"><div class="panel-header compact"><div><div class="panel-kicker">05 / EVENT STREAM</div><h2>System event log</h2></div><button id="clearLogBtn" class="text-button" type="button">CLEAR LOG</button></div><div id="eventLog" class="event-log" aria-live="polite"><div class="log-empty">No events yet. Start a scenario to generate system telemetry.</div></div></article>
+        <article class="panel validation-panel"><div class="panel-header compact"><div><div class="panel-kicker">06 / VALIDATION</div><h2>Run summary</h2></div><span class="validation-badge">LIVE</span></div><div class="validation-grid"><div><span>LANE CHANGES</span><strong id="laneChangeValue">0</strong></div><div><span>SAFE STOPS</span><strong id="safeStopValue">0</strong></div><div><span>HAZARDS SEEN</span><strong id="hazardsSeenValue">0</strong></div><div><span>ROUTE COMPLETION</span><strong id="completionValue">0%</strong></div></div><button id="exportBtn" class="button button-outline export-button" type="button">↓ Export run report (JSON)</button></article>
+      </section>
+
+      <section class="disclaimer"><span class="disclaimer-mark">i</span><p><strong>Research prototype — simulation only.</strong> Actors, sensors, perception outputs and vehicle dynamics in this build are simulated. This prototype is not connected to a real vehicle, does not establish roadworthiness or safety, and must not be used to control a physical vehicle.</p></section>
+    </main>
+    <footer><span>© 2026 AUVRON · AUTONOMY LAB</span><span>BUILT FOR OBSERVABILITY · NOT VEHICLE CONTROL</span><span>LOCAL BUILD / 0.1.0</span></footer>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
