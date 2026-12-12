@@ -4,35 +4,34 @@
 **Stage:** Early research prototype  
 **Type:** Browser-based, simulation-only autonomous mobility demonstrator
 
-AUVRON Autonomy Lab is a lightweight 2D driving-simulation workspace for inspecting an early, deterministic driving-decision loop. It demonstrates synthetic actor observations, lane selection, basic speed control, simulated safety responses, telemetry and JSON run-report export.
+AUVRON Autonomy Lab is a lightweight 2D driving-simulation workspace for inspecting an early driving-decision loop. It demonstrates synthetic actor observations, lane selection, basic speed control, simulated safety responses, telemetry and JSON run-report export.
 
 > **Safety and claim boundary:** This is not a real autonomous-driving system. Vehicles, pedestrians, observations and dynamics are synthetic. There is no physical vehicle connection, trained perception model, road testing or evidence of roadworthiness. Do not use this software to control a real vehicle or make real-world safety claims.
 
-## Run locally
+## Open the application
 
-Requirements: a modern desktop browser and Python 3.10+.
+**Live site:** https://princekumar06.github.io/AUVRON-Autonomy-Lab/  
+The live site is published from the `main` branch by GitHub Actions after tests pass.
 
-**Windows:** double-click `START_AUVRON.bat`.
+For local use on Windows, double-click `START_AUVRON.bat`. It starts the Python web server, waits for the server to respond, and then opens the application in your browser. Keep the AUVRON Local Server window open while using the app.
 
-**Any platform:** from the repository root, run:
+For any platform, from the repository root run:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+On Windows, `py -3 -m http.server 8000` is also supported. Then open <http://127.0.0.1:8000>.
 
-Alternatively, with Node.js installed, run:
+The application uses native browser ES modules. Serve it over HTTP rather than opening `index.html` directly with `file://`.
 
-```bash
-npm run serve
-```
+## Requirements
 
-The project uses native browser ES modules and has no third-party runtime dependencies. Serve it over HTTP rather than opening `index.html` directly with `file://`.
+- A modern desktop browser.
+- Python 3 for the local web server.
+- Node.js 18+ only for running the automated unit and simulation tests.
 
 ## Run the tests
-
-Requirements: Node.js 18+ (uses the built-in Node test runner).
 
 From the repository root:
 
@@ -41,6 +40,8 @@ npm test
 ```
 
 The suite contains eight tests: four lane-planner unit tests and four 30-second synthetic scenario regression tests.
+
+The GitHub Actions workflow also launches the app in headless Chromium, verifies the logo and local assets, starts and pauses the simulation, changes scenarios and checks for uncaught JavaScript errors.
 
 ## Scenarios
 
@@ -72,6 +73,7 @@ The suite contains eight tests: four lane-planner unit tests and four 30-second 
 ├── START_AUVRON.bat
 ├── planner.test.mjs
 ├── simulation.test.mjs
+├── browser-smoke.mjs
 ├── DEMO_SCRIPT.md
 ├── TECHNICAL_SCOPE.md
 ├── YC_FACT_SHEET.md
