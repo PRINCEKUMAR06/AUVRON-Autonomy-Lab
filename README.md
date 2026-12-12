@@ -10,9 +10,6 @@ AUVRON Autonomy Lab is a lightweight 2D driving-simulation workspace for inspect
 
 ## Open the application
 
-**Live site:** https://princekumar06.github.io/AUVRON-Autonomy-Lab/  
-The live site is published from the `main` branch by GitHub Actions after tests pass.
-
 For local use on Windows, double-click `START_AUVRON.bat`. It starts the Python web server, waits for the server to respond, and then opens the application in your browser. Keep the AUVRON Local Server window open while using the app.
 
 For any platform, from the repository root run:
@@ -24,6 +21,17 @@ python -m http.server 8000
 On Windows, `py -3 -m http.server 8000` is also supported. Then open <http://127.0.0.1:8000>.
 
 The application uses native browser ES modules. Serve it over HTTP rather than opening `index.html` directly with `file://`.
+
+### Optional: publish with GitHub Pages
+
+GitHub Pages must be enabled once in the repository settings by an account with repository administration permission:
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Select branch **main** and folder **/ (root)**, then save.
+4. After GitHub Pages publishes the site, open the URL shown on that Settings page.
+
+The project workflow validates tests and browser behaviour; it does not create or configure the GitHub Pages site.
 
 ## Requirements
 
