@@ -1,0 +1,49 @@
+name: AUVRON validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run all automated tests
+        run: npm test
+      - name: Check application asset paths
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs';
+          const html = readFileSync('index.html', 'utf8');
+          const refs = [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].map(m => m[1]);
+          const local = refs.filter(p => !p.startsWith('http') && !p.startsWith('#'));
+          const missing = local.filter(p => !existsSync(p));
+          if (missing.length) {
+            console.error('Missing local assets:', missing.join(', '));
+            process.exit(1);
+          }
+          console.log('All local HTML asset paths exist:', local.join(', '));
+          NODE
+      - name: Start local web server and verify HTTP responses
+        run: |
+          python3 -m http.server 8000 > /tmp/auvron-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID' EXIT
+          for i in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8000/ > /tmp/auvron-index.html; then break; fi
+            sleep 1
+          done
+          grep -q 'AUVRON Autonomy Lab' /tmp/auvron-index.html
+          for path in index.html styles.css main.js simulation.js planner.js auvron-mark.svg; do
+            curl --fail --silent --output /dev/null "http://127.0.0.1:8000/$path"
+          done
+          echo "HTTP smoke check passed for application entry point and all local assets."
