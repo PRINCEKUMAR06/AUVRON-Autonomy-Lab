@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#080d17" />
   <meta name="description" content="AUVRON Autonomy Lab — a browser-based autonomous mobility simulation and validation prototype." />
   <title>AUVRON Autonomy Lab</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/auvron-mark.svg" />
+  <link rel="icon" type="image/svg+xml" href="./auvron-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./src/styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -32,11 +32,11 @@
         <div>
           <div class="eyebrow">AUTONOMOUS MOBILITY · RESEARCH PROTOTYPE</div>
           <h1>Make every decision <span>observable.</span></h1>
-          <p class="hero-copy">A simulation-first workspace for testing perception signals, lane selection and safety behaviour in controlled driving scenarios.</p>
+          <p class="hero-copy">A simulation-first workspace for inspecting synthetic actor observations, lane selection and simulated driving responses in controlled scenarios.</p>
         </div>
         <div class="hero-state">
           <span class="state-label">SYSTEM MODE</span>
-          <strong><span class="status-pulse"></span><span id="systemMode">AUTONOMOUS</span></strong>
+          <strong><span class="status-pulse"></span><span id="systemMode">STANDBY</span></strong>
           <span class="state-sub" id="systemStateText">Ready for scenario execution</span>
         </div>
       </section>
@@ -60,7 +60,7 @@
           </div>
           <div class="canvas-wrap">
             <canvas id="simCanvas" width="960" height="560" aria-label="Top-down autonomous driving simulation. AUVRON vehicle navigates a three-lane road and responds to simulated traffic hazards."></canvas>
-            <div class="canvas-legend"><span><i class="legend-ego"></i> AUVRON EGO</span><span><i class="legend-detected"></i> DETECTED OBJECT</span><span><i class="legend-path"></i> PLANNED PATH</span><span><i class="legend-sensor"></i> SENSOR RANGE</span></div>
+            <div class="canvas-legend"><span><i class="legend-ego"></i> AUVRON EGO</span><span><i class="legend-detected"></i> SIMULATED ACTOR</span><span><i class="legend-path"></i> PLANNED PATH</span><span><i class="legend-sensor"></i> SENSOR RANGE</span></div>
             <div class="canvas-watermark">AUVRON / SIM-01</div>
           </div>
           <div class="sim-footer"><div class="scenario-description"><span class="footer-label">SCENARIO OBJECTIVE</span><p id="scenarioDescription">Detect a slower vehicle ahead and make a safe lane change when an adjacent lane is available.</p></div><div class="sim-run-meta"><div><span class="footer-label">SIMULATION TIME</span><strong id="elapsedValue">00:00</strong></div><div><span class="footer-label">ROUTE PROGRESS</span><strong id="progressValue">0%</strong></div></div></div>
@@ -79,11 +79,11 @@
           </article>
 
           <article class="panel sensor-panel">
-            <div class="panel-header compact"><div><div class="panel-kicker">03 / PERCEPTION</div><h2>Sensor observations</h2></div><span class="sensor-badge">VIRTUAL</span></div>
+            <div class="panel-header compact"><div><div class="panel-kicker">03 / OBSERVATIONS</div><h2>Sensor observations</h2></div><span class="sensor-badge">VIRTUAL</span></div>
             <div class="sensor-bars">
-              <div class="sensor-row"><div class="sensor-row-head"><span>CAMERA / OBJECTS</span><strong id="cameraCount">0</strong></div><div class="bar-track"><i id="cameraBar" style="width:0%"></i></div></div>
-              <div class="sensor-row"><div class="sensor-row-head"><span>FORWARD RADAR</span><strong id="radarState">CLEAR</strong></div><div class="bar-track"><i id="radarBar" style="width:0%"></i></div></div>
-              <div class="sensor-row"><div class="sensor-row-head"><span>TRACK CONFIDENCE</span><strong id="confidenceValue">—</strong></div><div class="bar-track"><i id="confidenceBar" style="width:0%"></i></div></div>
+              <div class="sensor-row"><div class="sensor-row-head"><span>SYNTHETIC ACTORS</span><strong id="cameraCount">0</strong></div><div class="bar-track"><i id="cameraBar" style="width:0%"></i></div></div>
+              <div class="sensor-row"><div class="sensor-row-head"><span>FORWARD HORIZON</span><strong id="radarState">CLEAR</strong></div><div class="bar-track"><i id="radarBar" style="width:0%"></i></div></div>
+              <div class="sensor-row"><div class="sensor-row-head"><span>SIMULATED SCORE</span><strong id="confidenceValue">—</strong></div><div class="bar-track"><i id="confidenceBar" style="width:0%"></i></div></div>
             </div>
             <div class="object-table-wrap"><div class="table-title">DETECTED ACTORS <span id="actorCountLabel">0 RECORDS</span></div><table><thead><tr><th>CLASS</th><th>LANE</th><th>DIST.</th><th>STATE</th></tr></thead><tbody id="actorTable"><tr><td colspan="4" class="empty-cell">No active detections</td></tr></tbody></table></div>
           </article>
@@ -100,6 +100,6 @@
     </main>
     <footer><span>© 2026 AUVRON · AUTONOMY LAB</span><span>BUILT FOR OBSERVABILITY · NOT VEHICLE CONTROL</span><span>LOCAL BUILD / 0.1.0</span></footer>
   </div>
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
