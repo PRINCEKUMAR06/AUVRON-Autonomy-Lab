@@ -1,116 +1,136 @@
 # AUVRON Autonomy Lab
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Stage:** Early research prototype  
-**Type:** Browser-based, simulation-only autonomous mobility demonstrator
+**Focus:** Simulation observability and cloud-hosted pedestrian perception
 
-AUVRON Autonomy Lab is a lightweight 2D driving-simulation workspace for inspecting an early driving-decision loop. It demonstrates synthetic actor observations, lane selection, basic speed control, simulated safety responses, telemetry and JSON run-report export.
+AUVRON Autonomy Lab contains two deliberately separate demonstrators:
 
-> **Safety and claim boundary:** This is not a real autonomous-driving system. Vehicles, pedestrians, observations and dynamics are synthetic. There is no physical vehicle connection, trained perception model, road testing or evidence of roadworthiness. Do not use this software to control a real vehicle or make real-world safety claims.
+1. **Driving simulation (`/`)** — a browser-based 2D synthetic environment for inspecting scripted actors, lane-selection heuristics, simulated speed responses, event telemetry and JSON run reports.
+2. **Pedestrian perception (`/perception`)** — a cloud API and browser interface that run a pretrained YOLOX-Nano ONNX object detector on short uploaded videos, associate person detections across sampled frames with a lightweight IoU tracker, and return an annotated MP4 plus frame-level JSON.
 
-## Open the application
+The perception model is a general COCO-pretrained checkpoint. It is not AUVRON-trained, not fine-tuned for Indian traffic, and not a validated ADAS or autonomous-driving stack.
 
-For local use on Windows, double-click `START_AUVRON.bat`. It starts the Python web server, waits for the server to respond, and then opens the application in your browser. Keep the AUVRON Local Server window open while using the app.
+> **Safety and claim boundary:** This is a research demonstrator, not a real autonomous-driving system. It has no physical vehicle connection, no sensor-fusion stack, no validated motion planner, no distance or time-to-collision estimation, no roadworthiness evidence and no safety certification. Do not use it to control a vehicle or make real-world safety claims.
 
-For any platform, from the repository root run:
+## Cloud demo
+
+The cloud app is deployed as a Python web service. Open the public deployment URL provided by the Render service, then select **Pedestrian perception** from the landing page or navigate to `/perception`.
+
+The perception page supports:
+- MP4, MOV, MKV, AVI and WEBM input.
+- Maximum upload size: 25 MB.
+- Maximum source clip duration: 20 seconds.
+- Maximum source resolution: 4K.
+- YOLOX-Nano, ONNX Runtime CPU inference; COCO class 0 (`person`) only.
+- Sampled-frame processing at approximately 6 inference frames per second, capped at 120 processed frames.
+- Person bounding boxes, confidence values, temporary track IDs, frame timestamps and annotated MP4 output.
+- Frame-by-frame JSON results and an inference timing summary.
+
+The free cloud service is CPU-based and may cold-start after inactivity. The ONNX file is downloaded on first model initialisation and checked against a pinned SHA-256 digest. Job metadata and outputs are held in the service's temporary local filesystem and in-memory process state; they are not durable and may disappear after restart or redeploy. Only one clip is intended to process at a time. Do not upload confidential, sensitive or identifiable footage.
+
+## Model and tracking
+
+The demo uses [YOLOX-Nano](https://github.com/Megvii-BaseDetection/YOLOX) through an ONNX checkpoint listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md). It applies letterbox preprocessing, person-class confidence filtering and non-maximum suppression. A simple greedy IoU tracker assigns temporary track IDs between adjacent sampled frames.
+
+This tracker is not ByteTrack or DeepSORT. IDs may change after occlusion or missed detections, and they do not identify a person. Reported inference latency is measured by the running service and will vary with hardware, load, frame dimensions and cloud cold starts.
+
+## Run locally
+
+Requirements: Python 3.11 and Node.js 18+.
+
+Start the web application:
 
 ```bash
 python -m http.server 8000
 ```
 
-On Windows, `py -3 -m http.server 8000` is also supported. Then open <http://127.0.0.1:8000>.
+Open <http://127.0.0.1:8000> for the simulation. The Python perception API needs its dependencies:
 
-The application uses native browser ES modules. Serve it over HTTP rather than opening `index.html` directly with `file://`.
+```bash
+python -m pip install -r services/perception/requirements.txt
+uvicorn services.perception.app:app --reload --port 8000
+```
 
-### Optional: publish with GitHub Pages
+Use the API-backed service at <http://127.0.0.1:8000/perception>. Do not run the static server and API server on the same port simultaneously; when testing perception, use the Uvicorn command.
 
-GitHub Pages must be enabled once in the repository settings by an account with repository administration permission:
+The first model warm-up downloads the ONNX checkpoint. The model file is cached under `services/perception/.cache/` unless `AUVRON_YOLOX_MODEL_PATH` is set.
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select branch **main** and folder **/ (root)**, then save.
-4. After GitHub Pages publishes the site, open the URL shown on that Settings page.
+## API endpoints
 
-The project workflow validates tests and browser behaviour; it does not create or configure the GitHub Pages site.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Service health check |
+| GET | `/api/model/status` | Model and runtime status |
+| POST | `/api/model/warmup` | Download, verify and initialise model |
+| POST | `/api/jobs` | Upload a video and queue inference |
+| GET | `/api/jobs/{job_id}` | Processing status |
+| GET | `/api/jobs/{job_id}/results` | Summary and frame-level detections |
+| GET | `/api/jobs/{job_id}/video` | Annotated MP4 |
 
-## Requirements
+Example upload:
 
-- A modern desktop browser.
-- Python 3 for the local web server.
-- Node.js 18+ only for running the automated unit and simulation tests.
+```bash
+curl -X POST http://127.0.0.1:8000/api/jobs \
+  -F "file=@driving-clip.mp4"
+```
 
-## Run the tests
+## Validation
 
-From the repository root:
+Existing simulator checks:
 
 ```bash
 npm test
 ```
 
-The suite contains eight tests: four lane-planner unit tests and four 30-second synthetic scenario regression tests.
+Perception unit, API and video-pipeline tests:
 
-The GitHub Actions workflow also launches the app in headless Chromium, verifies the logo and local assets, starts and pauses the simulation, changes scenarios and checks for uncaught JavaScript errors.
+```bash
+python -m pip install -r services/perception/requirements.txt
+python -m pytest -q tests/test_yolox_detector.py tests/test_tracker.py tests/test_perception_pipeline.py tests/test_perception_api.py
+```
 
-## Scenarios
+Real-model smoke test (downloads the pinned ONNX checkpoint and executes inference on a COCO image):
 
-- **Highway obstacle:** a slower synthetic vehicle appears in the ego lane; the planner looks for an available adjacent lane.
-- **Urban crossing:** a synthetic pedestrian moves across the road; the planner responds with a simulated yield / stop action.
-- **Road blocked:** three synthetic lane obstructions exercise the speed-reduction and stop response.
-- **Dense traffic:** multiple synthetic vehicles exercise lane-occupancy comparison.
+```bash
+python -m services.perception.model_smoke
+```
 
-## Current system behaviour
-
-1. The simulation updates actor positions in a fixed 2D scene.
-2. A virtual observation function exposes actors inside a 65 m forward horizon.
-3. A deterministic lane-selection function evaluates the nearest actor in each lane.
-4. The controller animates ego lateral movement and speed changes.
-5. The event stream records synthetic observations, planner decisions and collision events.
-6. A JSON report exports the run summary and event history.
+GitHub Actions runs the existing browser/simulation validation and a separate perception workflow. The perception workflow tests model preprocessing/decoding, tracking, the FastAPI upload checks, MP4 annotation and actual YOLOX ONNX inference. These are software smoke tests, not a dataset accuracy benchmark or safety validation.
 
 ## Repository structure
 
 ```text
 .
-├── index.html
-├── styles.css
-├── main.js
-├── simulation.js
-├── planner.js
-├── auvron-mark.svg
-├── package.json
-├── START_AUVRON.bat
-├── planner.test.mjs
-├── simulation.test.mjs
-├── browser-smoke.mjs
-├── DEMO_SCRIPT.md
-├── TECHNICAL_SCOPE.md
-├── YC_FACT_SHEET.md
+├── index.html / styles.css / main.js
+├── simulation.js / planner.js
+├── perception.html / perception.css / perception.js
+├── services/
+│   └── perception/
+│       ├── app.py
+│       ├── yolox_detector.py
+│       ├── tracker.py
+│       ├── pipeline.py
+│       └── model_smoke.py
+├── tests/
+├── .github/workflows/
+├── render.yaml
+├── THIRD_PARTY_NOTICES.md
 └── LICENSE
 ```
 
-## Known limitations
+## Known limitations and next engineering gates
 
-- The world is a 2D synthetic scene, not a physics-based vehicle simulator.
-- Virtual observations read simulator actor state; this is not computer vision or sensor fusion.
-- The planner is a lane-occupancy heuristic, not a production motion planner.
-- The controller is a simplified kinematic animation, not a validated vehicle-dynamics model.
-- Pedestrian motion and traffic actor generation are illustrative.
-- There is no camera image pipeline, LiDAR point cloud, ROS 2 integration, CARLA integration, HD map, localization, V2X, hardware-in-the-loop or physical vehicle interface.
-- Performance figures shown in the UI are local simulation telemetry, not real sensor or model benchmarks.
+- The 2D simulation uses synthetic actors and a deterministic lane-occupancy heuristic; its visual detections are not produced by YOLOX.
+- The YOLOX module processes uploaded videos separately; it is not connected to the simulator's decision loop.
+- The model is pretrained on COCO and has not been evaluated or fine-tuned for Indian road scenes.
+- The tracker is a basic IoU association algorithm without motion prediction or appearance embeddings.
+- Cloud CPU throughput is limited; the free service may sleep, and storage/state are ephemeral.
+- No camera calibration, depth estimation, distance, TTC, collision probability, trajectory prediction, sensor fusion, ROS 2, CARLA, hardware-in-the-loop or physical vehicle interface is provided.
+- No benchmark score should be claimed without a held-out labelled evaluation set and documented methodology.
 
-## Recommended next engineering gates
+Recommended next gates: build a permissioned Indian-road dataset evaluation; measure precision/recall/mAP and latency by scenario; test occlusion, night and adverse weather; persist jobs and artefacts; then evaluate stronger tracking and simulation integration.
 
-1. Add deterministic scenario seeds and repeatable runs.
-2. Integrate a higher-fidelity simulator after confirming hardware requirements.
-3. Add a separately evaluated camera-based perception model with a disclosed dataset, metrics and inference latency.
-4. Replace lane heuristics with a tested trajectory planner and explicit constraints.
-5. Establish scenario suites, failure analysis and validation criteria.
-6. Recruit a co-founder or advisor with autonomous systems, robotics or vehicle engineering experience.
+## Licence
 
-## Honest product description
-
-"AUVRON is developing a simulation-first autonomous mobility software platform. Our current prototype is a lightweight 2D environment that demonstrates synthetic actor observations, lane-selection decisions, simple speed control and run telemetry. We are using it to establish a reproducible development and validation workflow before adding higher-fidelity simulation and separately evaluated perception models."
-
-## License
-
-See [LICENSE](./LICENSE) for the terms applying to this repository.
+The repository application source uses the MIT licence in [LICENSE](./LICENSE). Third-party model terms are listed separately in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).

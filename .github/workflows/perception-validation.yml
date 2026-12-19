@@ -1,0 +1,31 @@
+name: AUVRON pedestrian perception validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  perception-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: services/perception/requirements.txt
+      - name: Install perception dependencies
+        run: python -m pip install -r services/perception/requirements.txt
+      - name: Run detector, API, tracker and video-pipeline tests
+        run: python -m pytest -q tests/test_yolox_detector.py tests/test_tracker.py tests/test_perception_pipeline.py tests/test_perception_api.py
+      - name: Download verified weights and execute actual YOLOX inference
+        run: python -m services.perception.model_smoke

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111c">
+  <meta name="description" content="AUVRON cloud pedestrian-perception demo using YOLOX-Nano object detection and temporary multi-object tracking.">
+  <title>AUVRON | Pedestrian Perception Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./auvron-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./perception.css">
+</head>
+<body>
+  <main class="shell">
+    <nav class="nav">
+      <a class="brand" href="./"><img src="./auvron-mark.svg" alt=""> <span>AUVRON</span><i></i><small>AUTONOMY LAB</small></a>
+      <span class="cloud-tag"><b></b> CLOUD INFERENCE</span>
+    </nav>
+    <header class="hero">
+      <div class="eyebrow">PERCEPTION MODULE / 01</div>
+      <h1>Pedestrian <span>perception.</span></h1>
+      <p>Upload a short driving clip. AUVRON runs YOLOX-Nano inference in the cloud, associates detections across sampled frames and returns an annotated video with structured results.</p>
+      <div class="model-line"><span>MODEL</span><strong>YOLOX-Nano · COCO pretrained</strong><span class="sep"></span><span>RUNTIME</span><strong>ONNX Runtime · CPU</strong></div>
+      <div class="model-status"><span class="status-dot"></span><span id="modelStatus">Checking model service…</span><button id="warmupButton" type="button">Initialise model</button></div>
+    </header>
+    <section class="layout">
+      <article class="panel upload-panel">
+        <div class="panel-heading"><div><small>01 / INPUT</small><h2>Driving footage</h2></div><span class="number">AUV-PER-001</span></div>
+        <form id="uploadForm">
+          <label class="dropzone" for="videoFile" id="dropzone">
+            <span class="upload-icon">↑</span>
+            <strong id="fileName">Choose a video to analyse</strong>
+            <span>MP4 · MOV · MKV · AVI · WEBM</span>
+            <small>Maximum 25 MB · Maximum 20 seconds · 4K maximum</small>
+            <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/x-msvideo,video/webm,.mp4,.mov,.mkv,.avi,.webm" required>
+          </label>
+          <div class="privacy-note">Footage is processed for this demo only. Input clips are removed after processing; generated outputs are temporary and may be cleared when the cloud service restarts. Do not upload sensitive or personally identifying footage.</div>
+          <button class="primary" id="runButton" type="submit" disabled><span>Run cloud detection</span><b>↗</b></button>
+        </form>
+        <div class="progress-block" id="progressBlock" hidden>
+          <div class="progress-top"><span id="jobLabel">JOB QUEUED</span><strong id="progressValue">0%</strong></div>
+          <div class="progress-track"><i id="progressBar"></i></div>
+          <p id="progressMessage">Waiting for the cloud worker…</p>
+        </div>
+      </article>
+      <article class="panel output-panel">
+        <div class="panel-heading"><div><small>02 / OUTPUT</small><h2>Annotated result</h2></div><span class="state" id="resultState">AWAITING VIDEO</span></div>
+        <div class="video-frame" id="videoFrame">
+          <div class="empty-preview"><div class="play-mark">▶</div><strong>Detection output will appear here</strong><span>Bounding boxes · Confidence · Track IDs</span></div>
+          <video id="resultVideo" controls playsinline hidden></video>
+        </div>
+        <div class="output-foot"><span>ANNOTATION OVERLAY</span><span>YOLOX / PERSON CLASS</span></div>
+      </article>
+    </section>
+    <section class="results panel" id="resultsPanel" hidden>
+      <div class="panel-heading"><div><small>03 / MEASUREMENTS</small><h2>Processing report</h2></div><span class="state good">COMPLETED</span></div>
+      <div class="metric-grid">
+        <div><span>DETECTIONS</span><strong id="detectionsTotal">—</strong></div>
+        <div><span>MAX PEOPLE / FRAME</span><strong id="maxPeople">—</strong></div>
+        <div><span>TEMPORARY TRACKS</span><strong id="trackCount">—</strong></div>
+        <div><span>AVG INFERENCE / FRAME</span><strong id="latency">—</strong></div>
+      </div>
+      <div class="report-meta" id="reportMeta"></div>
+      <details><summary>View frame-by-frame JSON</summary><pre id="jsonOutput"></pre></details>
+      <a class="download" id="downloadVideo" href="#" download="auvron-pedestrian-detection.mp4">Download annotated video ↓</a>
+    </section>
+    <section class="notice">
+      <b>Research prototype · not vehicle control</b>
+      <p>This is an early perception demonstrator using a pretrained COCO model and a lightweight IoU tracker. It has not been trained or validated for Indian roads, and it does not estimate distance, time-to-collision or collision probability. It is not a safety-certified or vehicle-ready system.</p>
+    </section>
+    <footer><span>© 2026 AUVRON · AUTONOMY LAB</span><a href="./">BACK TO SIMULATION</a><span>YOLOX-NANO / 0.2.0</span></footer>
+  </main>
+  <script type="module" src="./perception.js"></script>
+</body>
+</html>
