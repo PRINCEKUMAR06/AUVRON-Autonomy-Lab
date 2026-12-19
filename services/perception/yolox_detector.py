@@ -1,7 +1,7 @@
 """YOLOX-Nano ONNX pedestrian detector.
 
-Uses the YOLOX-Nano COCO checkpoint. COCO class 0 is person.
-The downloaded ONNX file is SHA-256 verified before it is loaded.
+YOLOX's official ONNX path uses BGR image input, stride/grid decoding,
+objectness × class confidence, then NMS. COCO class 0 is person.
 """
 from __future__ import annotations
 
@@ -63,19 +63,67 @@ def ensure_model(model_path: str | Path | None = None) -> Path:
 
 
 def letterbox(image_bgr: np.ndarray, input_size: tuple[int, int] = INPUT_SIZE):
+    """Match YOLOX ValTransform: keep OpenCV BGR channel order and pad with 114."""
     if image_bgr is None or image_bgr.ndim != 3 or image_bgr.shape[2] != 3:
         raise ValueError("Expected a valid three-channel BGR image")
     height, width = image_bgr.shape[:2]
     target_h, target_w = input_size
     ratio = min(target_w / width, target_h / height)
-    resized_w = max(1, int(round(width * ratio)))
-    resized_h = max(1, int(round(height * ratio)))
+    resized_w = max(1, int(width * ratio))
+    resized_h = max(1, int(height * ratio))
     resized = cv2.resize(image_bgr, (resized_w, resized_h), interpolation=cv2.INTER_LINEAR)
-    rgb = cv2.cvtColor(resized, cv2.COLOR_BGR2RGB)
     canvas = np.full((target_h, target_w, 3), 114, dtype=np.uint8)
-    canvas[:resized_h, :resized_w] = rgb
+    canvas[:resized_h, :resized_w] = resized
     tensor = np.ascontiguousarray(canvas.transpose(2, 0, 1)[None], dtype=np.float32)
     return tensor, ratio
+
+
+def demo_postprocess(outputs: np.ndarray, input_size: tuple[int, int]) -> np.ndarray:
+    """Decode raw YOLOX head outputs using the official grid/stride transform."""
+    predictions = np.asarray(outputs, dtype=np.float32)
+    if predictions.ndim == 2:
+        predictions = predictions[None, ...]
+    if predictions.ndim != 3:
+        raise ValueError("Unexpected YOLOX output rank: " + str(predictions.ndim))
+
+    target_h, target_w = input_size
+    strides = [8, 16, 32]
+    expected = sum((target_h // stride) * (target_w // stride) for stride in strides)
+    if predictions.shape[1] != expected:
+        p6_strides = [8, 16, 32, 64]
+        p6_expected = sum(
+            (target_h // stride) * (target_w // stride) for stride in p6_strides
+        )
+        if predictions.shape[1] == p6_expected:
+            strides = p6_strides
+        else:
+            raise ValueError(
+                "YOLOX output anchor count "
+                + str(predictions.shape[1])
+                + " does not match input size "
+                + str(input_size)
+                + " (expected "
+                + str(expected)
+                + " for P5 or "
+                + str(p6_expected)
+                + " for P6)."
+            )
+
+    grids = []
+    expanded_strides = []
+    for stride in strides:
+        hsize, wsize = target_h // stride, target_w // stride
+        xv, yv = np.meshgrid(np.arange(wsize), np.arange(hsize))
+        grid = np.stack((xv, yv), axis=2).reshape(1, -1, 2)
+        grids.append(grid)
+        expanded_strides.append(np.full((1, grid.shape[1], 1), stride, dtype=np.float32))
+
+    grid_values = np.concatenate(grids, axis=1).astype(np.float32)
+    stride_values = np.concatenate(expanded_strides, axis=1)
+    decoded = predictions.copy()
+    decoded[..., :2] = (decoded[..., :2] + grid_values) * stride_values
+    decoded[..., 2:4] = np.exp(np.clip(decoded[..., 2:4], -20, 20)) * stride_values
+    return decoded
 
 
 def _iou(one: np.ndarray, many: np.ndarray) -> np.ndarray:
@@ -111,7 +159,7 @@ def decode_person_predictions(
     confidence_threshold: float = 0.35,
     iou_threshold: float = 0.45,
 ) -> list[dict[str, Any]]:
-    """Decode YOLOX output [N, 85], retaining COCO class 0 only."""
+    """Decode already grid/stride-postprocessed predictions; retain COCO person."""
     values = np.asarray(predictions, dtype=np.float32)
     if values.ndim == 3:
         values = values[0]
@@ -179,7 +227,8 @@ class YOLOXDetector:
     def detect(self, image_bgr: np.ndarray) -> list[dict[str, Any]]:
         tensor, ratio = letterbox(image_bgr, self.input_size)
         outputs = self.session.run([self.output_name], {self.input_name: tensor})
+        decoded = demo_postprocess(outputs[0], self.input_size)
         return decode_person_predictions(
-            outputs[0], ratio, image_bgr.shape[:2],
+            decoded, ratio, image_bgr.shape[:2],
             self.confidence_threshold, self.iou_threshold
         )

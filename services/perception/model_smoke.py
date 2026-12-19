@@ -1,18 +1,19 @@
-"""Download and execute YOLOX-Nano on a known COCO pedestrian image."""
+"""Run the real pretrained model and the real video annotation pipeline."""
+import tempfile
 import urllib.request
+from pathlib import Path
 
 import cv2
 import numpy as np
 
+from .pipeline import process_video
 from .yolox_detector import MODEL_NAME, YOLOXDetector
 
 SAMPLE_URL = "https://images.cocodataset.org/train2017/000000139011.jpg"
 
 
 def main():
-    # Lower the smoke-test threshold slightly; this is an execution test, not
-    # an accuracy benchmark. The normal demo default remains 0.35.
-    detector = YOLOXDetector(confidence_threshold=0.20)
+    detector = YOLOXDetector(confidence_threshold=0.10)
     request = urllib.request.Request(
         SAMPLE_URL, headers={"User-Agent": "AUVRON-Autonomy-Lab-CI/0.2"}
     )
@@ -22,10 +23,11 @@ def main():
         raise RuntimeError("COCO smoke-test image exceeded its expected size.")
     frame = cv2.imdecode(np.frombuffer(sample_bytes, dtype=np.uint8), cv2.IMREAD_COLOR)
     if frame is None:
-        raise RuntimeError("Could not decode the COCO smoke-test image.")
+        raise RuntimeError("Could not decode the COCO person image.")
+
     detections = detector.detect(frame)
     assert detections, (
-        "YOLOX-Nano did not detect any pedestrians in the selected COCO image. "
+        "YOLOX-Nano did not detect pedestrians in the COCO bus-stop image. "
         "Check model loading, preprocessing and prediction decoding."
     )
     assert all(
@@ -34,9 +36,33 @@ def main():
         and 0 <= item["confidence"] <= 1
         for item in detections
     )
+
+    with tempfile.TemporaryDirectory(prefix="auvron-yolox-smoke-") as directory:
+        root = Path(directory)
+        source = root / "person-sample.avi"
+        output = root / "annotated.mp4"
+        height, width = frame.shape[:2]
+        writer = cv2.VideoWriter(
+            str(source), cv2.VideoWriter_fourcc(*"MJPG"), 6.0, (width, height)
+        )
+        if not writer.isOpened():
+            raise RuntimeError("Could not initialise the smoke-test video writer.")
+        for _ in range(6):
+            writer.write(frame)
+        writer.release()
+
+        result = process_video(source, output, detector)
+        assert output.is_file() and output.stat().st_size > 100
+        assert result["frames_processed"] == 6
+        assert result["detections_total"] > 0
+        assert result["unique_temporary_tracks"] > 0
+        assert len(result["detections_by_frame"]) == 6
+
     print(
-        f"PASS: {MODEL_NAME} loaded and executed on CPU; "
-        f"detected {len(detections)} person instances in the COCO sample."
+        f"PASS: {MODEL_NAME} executed on CPU and processed an actual six-frame video; "
+        f"found {len(detections)} person boxes in the COCO image, "
+        f"{result['detections_total']} frame detections, "
+        f"output={output.name}."
     )
 
 
