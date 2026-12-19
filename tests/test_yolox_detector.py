@@ -37,7 +37,7 @@ def test_postprocess_rejects_mismatched_anchor_count():
 def test_decoder_returns_person_only_and_scales_boxes():
     predictions = np.zeros((2, 85), dtype=np.float32)
     predictions[0, :6] = [320, 320, 100, 160, 0.9, 0.9]
-    predictions[1, :6] = [100, 100, 30, 50, 0.9, 0.9]
+    predictions[1, :6] = [100, 100, 30, 50, 0.9, 0.01]
     predictions[1, 6] = 0.99
     detections = decode_person_predictions(predictions, 1.0, (640, 640), 0.35)
     assert len(detections) == 1
