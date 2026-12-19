@@ -31,3 +31,9 @@ def test_upload_rejects_corrupt_video():
         "/api/jobs", files={"file": ("corrupt.mp4", b"not a real video", "video/mp4")}
     )
     assert response.status_code == 400
+
+
+def test_perception_page_is_served():
+    response = client.get("/perception")
+    assert response.status_code == 200
+    assert "Pedestrian perception" in response.text

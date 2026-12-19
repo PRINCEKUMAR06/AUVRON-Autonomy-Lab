@@ -9,7 +9,7 @@ import numpy as np
 from .pipeline import process_video
 from .yolox_detector import MODEL_NAME, YOLOXDetector
 
-SAMPLE_URL = "https://images.cocodataset.org/train2017/000000139011.jpg"
+SAMPLE_URL = "https://ultralytics.com/images/bus.jpg"
 
 
 def main():
@@ -23,11 +23,11 @@ def main():
         raise RuntimeError("COCO smoke-test image exceeded its expected size.")
     frame = cv2.imdecode(np.frombuffer(sample_bytes, dtype=np.uint8), cv2.IMREAD_COLOR)
     if frame is None:
-        raise RuntimeError("Could not decode the COCO person image.")
+        raise RuntimeError("Could not decode the public bus/person example image.")
 
     detections = detector.detect(frame)
     assert detections, (
-        "YOLOX-Nano did not detect pedestrians in the COCO bus-stop image. "
+        "YOLOX-Nano did not detect pedestrians in the bus/person example image. "
         "Check model loading, preprocessing and prediction decoding."
     )
     assert all(
@@ -60,7 +60,7 @@ def main():
 
     print(
         f"PASS: {MODEL_NAME} executed on CPU and processed an actual six-frame video; "
-        f"found {len(detections)} person boxes in the COCO image, "
+        f"found {len(detections)} person boxes in the bus/person image, "
         f"{result['detections_total']} frame detections, "
         f"output={output.name}."
     )

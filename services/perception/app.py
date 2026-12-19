@@ -109,6 +109,11 @@ def _run_job(job_id: str, input_path: Path, output_path: Path):
         input_path.unlink(missing_ok=True)
 
 
+@app.get("/perception")
+def perception_page():
+    return FileResponse(ROOT / "perception.html")
+
+
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "auvron-pedestrian-perception", "version": "0.2.0"}
@@ -176,6 +181,14 @@ async def create_job(background_tasks: BackgroundTasks, file: UploadFile = File(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     with JOBS_LOCK:
+        # Recheck under the same lock used for job-state transitions so two
+        # simultaneous uploads cannot both reserve the single demo worker.
+        if any(job["status"] in {"queued", "processing"} for job in JOBS.values()):
+            shutil.rmtree(job_dir, ignore_errors=True)
+            raise HTTPException(
+                status_code=429,
+                detail="The demo is processing another clip. Try again shortly.",
+            )
         JOBS[job_id] = {
             "job_id": job_id,
             "status": "queued",
