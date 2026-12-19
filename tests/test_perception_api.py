@@ -36,4 +36,4 @@ def test_upload_rejects_corrupt_video():
 def test_perception_page_is_served():
     response = client.get("/perception")
     assert response.status_code == 200
-    assert "Pedestrian perception" in response.text
+    assert "AUVRON | Pedestrian Perception Lab" in response.text
