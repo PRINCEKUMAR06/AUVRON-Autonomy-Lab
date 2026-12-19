@@ -1,5 +1,10 @@
 # AUVRON Autonomy Lab
 
+**Live pedestrian-perception prototype:** [Open the AUVRON YOLOX-Nano cloud demo](https://auvron-autonomy-perception.onrender.com/perception)  
+**Cloud service health:** [GET /health](https://auvron-autonomy-perception.onrender.com/health)  
+**Source code:** [GitHub repository](https://github.com/PRINCEKUMAR06/AUVRON-Autonomy-Lab)
+
+
 **Version:** 0.2.0  
 **Stage:** Early research prototype  
 **Focus:** Simulation observability and cloud-hosted pedestrian perception
