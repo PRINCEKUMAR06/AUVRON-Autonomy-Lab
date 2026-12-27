@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1a22">
+<title>Auvron — Autonomous Driving Simulator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23162028'/%3E%3Cpath d='M5 37L21 10H27L43 37H35L24 18L13 37ZM22 28H26L31 37H17Z' fill='%2353ffdd'/%3E%3C/svg%3E">
+<style>/*STYLES*/</style></head>
+<body>
+<div id="app">
+ <div id="drive">
+  <canvas id="scene" aria-label="Live 3D driving simulation"></canvas><canvas id="sensors" aria-hidden="true"></canvas><div id="shade"></div>
+  <div id="hud">
+   <header>
+    <div class="brand">
+     <svg viewBox="0 0 52 38" aria-hidden="true"><path d="M1 35 21 3Q26-3 31 3L51 35H40L26 12 12 35Z" fill="currentColor"/><path d="m18 35 8-13 8 13Z" fill="var(--a)"/></svg>
+     <span>AUVRON</span><small>SIM</small>
+    </div>
+    <div class="combo glass" id="conditions">
+     <button id="scenario" aria-label="Choose a driving scenario" data-menu="scenario"><i data-i="Map"></i><b id="scenarioName">Coastal cruise</b><i data-i="ChevronDown" class="tiny"></i></button>
+     <span class="rule"></span>
+     <button id="weather" data-menu="weather" aria-label="Change conditions"><i data-i="Sun" id="weatherIcon"></i><b id="weatherName">Sunny</b><i data-i="ChevronDown" class="tiny"></i></button>
+    </div>
+    <nav class="tools">
+     <button id="telemetry" class="glass" aria-label="Live data"><i data-i="Activity"></i><b>Live data</b></button>
+     <button class="glass square" id="sound" title="Enable sound (M)" aria-label="Enable sound"><i data-i="VolumeX"></i></button>
+     <button class="glass square" id="tune" data-menu="tune" title="Drive settings" aria-label="Drive settings"><i data-i="SlidersHorizontal"></i></button>
+     <button class="glass square" id="full" title="Fullscreen (F)" aria-label="Fullscreen"><i data-i="Maximize"></i></button>
+    </nav>
+   </header>
+   <div class="speedhud">
+    <div id="action"><span id="signal"></span><b id="decision">Lane keeping</b></div>
+    <div class="speedLine">
+     <span id="speed">38</span><span class="unit"><b id="gear">D</b>km/h</span>
+     <span id="speedLimit" title="Posted speed limit">50</span>
+    </div>
+    <div class="powerLine" title="Regeneration / Power"><div id="powerBar"></div></div>
+    <div class="rangeLine">
+     <span class="battery"><span id="socFill"></span></span><span id="soc">84%</span><span class="sep"></span><span id="range">397 km</span>
+     <span id="kw">+4 kW</span>
+    </div>
+   </div>
+   <div class="dock combo glass" role="group" aria-label="Driving controls">
+    <button class="square" id="play" title="Pause (Space)" aria-label="Pause"><i data-i="Pause"></i></button>
+    <button class="square" id="reset" title="Restart scenario (R)" aria-label="Restart scenario"><i data-i="RotateCcw"></i></button>
+    <span class="rule"></span>
+    <button id="auto" aria-pressed="true" title="Toggle autopilot (A or P)"><i data-i="SteeringWheel"></i><b>Autopilot</b><span class="toggle"></span></button>
+    <span class="rule"></span>
+    <button id="camera" data-menu="camera" aria-label="Select camera" title="Camera (C)"><i data-i="Camera"></i><span id="camName">Chase</span><i data-i="ChevronUp" class="tiny"></i></button>
+    <button id="events" data-menu="events" aria-label="Add event" title="Add a road event"><i data-i="TrafficCone"></i><b>Events</b><i data-i="ChevronUp" class="tiny"></i></button>
+   </div>
+   <button id="minimap" class="glass" title="Expand route map" aria-label="Expand route map">
+    <canvas id="map"></canvas>
+    <div class="directions"><i data-i="CornerUpRight" id="turn"></i><div><strong id="turnDist">318 m</strong><span id="street">Ocean Avenue</span></div></div>
+    <i data-i="Maximize2" class="tiny expand"></i>
+   </button>
+   <div class="manual" hidden>
+    <div class="steering"><button data-hold="left" class="glass" aria-label="Steer left"><i data-i="ArrowLeft"></i></button><button data-hold="right" class="glass" aria-label="Steer right"><i data-i="ArrowRight"></i></button></div>
+    <div class="pedals"><button data-hold="down" class="glass">Brake</button><button data-hold="up" class="glass">Drive</button></div>
+   </div>
+   <div id="paused" hidden><i data-i="Pause"></i>Paused</div>
+   <button id="continueDrive" class="glass" hidden><i data-i="MapPin"></i><b>Arrived</b> · Continue drive</button>
+   <button id="release" hidden><i data-i="OctagonAlert"></i>Release emergency stop</button>
+   <div id="menu" class="glass" hidden></div>
+  </div>
+  <div id="toast" class="glass" role="status" hidden></div>
+  <div id="modalWrap" hidden><div id="modal" class="glass" role="dialog" aria-modal="true"></div></div>
+ </div>
+ <aside id="panel" hidden>
+  <div class="bar"><span><i data-i="Activity"></i> Live data</span><button class="square" id="closeData" title="Close live data" aria-label="Close live data"><i data-i="X"></i></button></div>
+  <div class="readout"><span id="running"><em></em>Simulated</span><b id="clock">00:00</b><span id="sampleRate">5 Hz log</span></div>
+  <div class="tabs">
+   <button data-tab="0" class="selected">Vehicle</button>
+   <button data-tab="1">Perception</button>
+   <button data-tab="2">Trip</button>
+  </div>
+  <section id="stats"></section>
+  <div class="exports">
+   <button id="estop"><i data-i="OctagonAlert"></i><span>Emergency stop</span></button>
+   <button id="export" title="Download CSV log"><i data-i="Download"></i>CSV</button>
+  </div>
+ </aside>
+</div>
+<div id="loader"><div><div class="brand"><svg viewBox="0 0 52 38"><path d="M1 35 21 3Q26-3 31 3L51 35H40L26 12 12 35Z" fill="currentColor"/><path d="m18 35 8-13 8 13Z" fill="var(--a)"/></svg>AUVRON</div><p>Preparing the simulation</p><div class="loading"></div></div></div>
+<script>
+window.addEventListener('error',function(e){
+ var l=document.querySelector('#loader');if(l&&!l.hidden)l.querySelector('p').textContent='Could not start 3D. Open this file in a recent Chrome or Edge browser with hardware acceleration enabled.';
+})
+</script>
+<!--CODE-->
+</body></html>

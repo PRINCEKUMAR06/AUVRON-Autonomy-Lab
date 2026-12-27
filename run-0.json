@@ -1,0 +1,44 @@
+{
+  "zone": 0,
+  "weather": "sun",
+  "traffic": "Normal",
+  "limit": 50,
+  "events": [
+    {
+      "at": 1,
+      "type": "cut"
+    },
+    {
+      "at": 17,
+      "type": "brake"
+    },
+    {
+      "at": 33,
+      "type": "box"
+    },
+    {
+      "at": 57,
+      "type": "light"
+    },
+    {
+      "at": 77,
+      "type": "cycle"
+    },
+    {
+      "at": 92,
+      "type": "brake"
+    },
+    {
+      "at": 109,
+      "type": "cone"
+    },
+    {
+      "at": 124,
+      "type": "cut"
+    },
+    {
+      "at": 135,
+      "type": "light"
+    }
+  ]
+}

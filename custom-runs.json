@@ -1,0 +1,1954 @@
+[
+  {
+    "j": 0,
+    "config": {
+      "zone": 0,
+      "weather": "sun",
+      "traffic": "Normal",
+      "limit": 50,
+      "events": [
+        {
+          "at": 1,
+          "type": "cut"
+        },
+        {
+          "at": 17,
+          "type": "brake"
+        },
+        {
+          "at": 33,
+          "type": "box"
+        },
+        {
+          "at": 57,
+          "type": "light"
+        },
+        {
+          "at": 77,
+          "type": "cycle"
+        },
+        {
+          "at": 92,
+          "type": "brake"
+        },
+        {
+          "at": 109,
+          "type": "cone"
+        },
+        {
+          "at": 124,
+          "type": "cut"
+        },
+        {
+          "at": 135,
+          "type": "light"
+        }
+      ]
+    },
+    "skipped": 2,
+    "steps": 9600,
+    "meters": 816,
+    "red": 0,
+    "contact": false,
+    "wait": 19.2,
+    "stat": null,
+    "aeb": 0,
+    "stops": 3
+  },
+  {
+    "j": 1,
+    "config": {
+      "zone": 2,
+      "weather": "dusk",
+      "traffic": "Light",
+      "limit": 40,
+      "events": [
+        {
+          "at": 1,
+          "type": "cycle"
+        },
+        {
+          "at": 26,
+          "type": "cycle"
+        },
+        {
+          "at": 46,
+          "type": "cut"
+        },
+        {
+          "at": 59,
+          "type": "cut"
+        },
+        {
+          "at": 75,
+          "type": "cycle"
+        },
+        {
+          "at": 92,
+          "type": "box"
+        },
+        {
+          "at": 110,
+          "type": "light"
+        },
+        {
+          "at": 130,
+          "type": "brake"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 972,
+    "red": 0,
+    "contact": false,
+    "wait": 8,
+    "stat": null,
+    "aeb": 0,
+    "stops": 3
+  },
+  {
+    "j": 2,
+    "config": {
+      "zone": 4,
+      "weather": "rain",
+      "traffic": "Busy",
+      "limit": 30,
+      "events": [
+        {
+          "at": 1,
+          "type": "cycle"
+        },
+        {
+          "at": 19,
+          "type": "light"
+        },
+        {
+          "at": 43,
+          "type": "block"
+        },
+        {
+          "at": 62,
+          "type": "block"
+        },
+        {
+          "at": 74,
+          "type": "box"
+        },
+        {
+          "at": 92,
+          "type": "block"
+        },
+        {
+          "at": 112,
+          "type": "cut"
+        },
+        {
+          "at": 137,
+          "type": "cone"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 773,
+    "red": 0,
+    "contact": false,
+    "wait": 9.4,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 3,
+    "config": {
+      "zone": 6,
+      "weather": "fog",
+      "traffic": "Normal",
+      "limit": 45,
+      "events": [
+        {
+          "at": 1,
+          "type": "box"
+        },
+        {
+          "at": 11,
+          "type": "cone"
+        },
+        {
+          "at": 22,
+          "type": "walk"
+        },
+        {
+          "at": 48,
+          "type": "light"
+        },
+        {
+          "at": 73,
+          "type": "box"
+        },
+        {
+          "at": 93,
+          "type": "cycle"
+        },
+        {
+          "at": 114,
+          "type": "block"
+        },
+        {
+          "at": 128,
+          "type": "walk"
+        },
+        {
+          "at": 143,
+          "type": "box"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 904,
+    "red": 0,
+    "contact": false,
+    "wait": 7.6,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 4,
+    "config": {
+      "zone": 0,
+      "weather": "night",
+      "traffic": "Light",
+      "limit": 35,
+      "events": [
+        {
+          "at": 1,
+          "type": "box"
+        },
+        {
+          "at": 21,
+          "type": "brake"
+        },
+        {
+          "at": 36,
+          "type": "box"
+        },
+        {
+          "at": 51,
+          "type": "cycle"
+        },
+        {
+          "at": 72,
+          "type": "box"
+        },
+        {
+          "at": 94,
+          "type": "walk"
+        },
+        {
+          "at": 116,
+          "type": "light"
+        },
+        {
+          "at": 135,
+          "type": "box"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 979,
+    "red": 0,
+    "contact": false,
+    "wait": 7.8,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 5,
+    "config": {
+      "zone": 2,
+      "weather": "sun",
+      "traffic": "Busy",
+      "limit": 50,
+      "events": [
+        {
+          "at": 1,
+          "type": "light"
+        },
+        {
+          "at": 13,
+          "type": "cycle"
+        },
+        {
+          "at": 32,
+          "type": "cut"
+        },
+        {
+          "at": 53,
+          "type": "block"
+        },
+        {
+          "at": 70,
+          "type": "light"
+        },
+        {
+          "at": 94,
+          "type": "cut"
+        },
+        {
+          "at": 118,
+          "type": "cycle"
+        },
+        {
+          "at": 142,
+          "type": "cycle"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 739,
+    "red": 0,
+    "contact": false,
+    "wait": 17,
+    "stat": null,
+    "aeb": 0,
+    "stops": 4
+  },
+  {
+    "j": 6,
+    "config": {
+      "zone": 4,
+      "weather": "dusk",
+      "traffic": "Normal",
+      "limit": 40,
+      "events": [
+        {
+          "at": 1,
+          "type": "light"
+        },
+        {
+          "at": 22,
+          "type": "light"
+        },
+        {
+          "at": 45,
+          "type": "block"
+        },
+        {
+          "at": 55,
+          "type": "walk"
+        },
+        {
+          "at": 68,
+          "type": "light"
+        },
+        {
+          "at": 94,
+          "type": "light"
+        },
+        {
+          "at": 119,
+          "type": "block"
+        },
+        {
+          "at": 131,
+          "type": "brake"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 861,
+    "red": 0,
+    "contact": false,
+    "wait": 16.4,
+    "stat": null,
+    "aeb": 0,
+    "stops": 5
+  },
+  {
+    "j": 7,
+    "config": {
+      "zone": 6,
+      "weather": "rain",
+      "traffic": "Light",
+      "limit": 30,
+      "events": [
+        {
+          "at": 1,
+          "type": "walk"
+        },
+        {
+          "at": 15,
+          "type": "cone"
+        },
+        {
+          "at": 26,
+          "type": "walk"
+        },
+        {
+          "at": 42,
+          "type": "cycle"
+        },
+        {
+          "at": 68,
+          "type": "light"
+        },
+        {
+          "at": 78,
+          "type": "block"
+        },
+        {
+          "at": 88,
+          "type": "walk"
+        },
+        {
+          "at": 105,
+          "type": "cone"
+        },
+        {
+          "at": 130,
+          "type": "light"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 858,
+    "red": 0,
+    "contact": false,
+    "wait": 8.3,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 8,
+    "config": {
+      "zone": 0,
+      "weather": "fog",
+      "traffic": "Busy",
+      "limit": 45,
+      "events": [
+        {
+          "at": 1,
+          "type": "cone"
+        },
+        {
+          "at": 24,
+          "type": "brake"
+        },
+        {
+          "at": 39,
+          "type": "box"
+        },
+        {
+          "at": 62,
+          "type": "block"
+        },
+        {
+          "at": 84,
+          "type": "walk"
+        },
+        {
+          "at": 96,
+          "type": "box"
+        },
+        {
+          "at": 107,
+          "type": "cycle"
+        },
+        {
+          "at": 129,
+          "type": "walk"
+        },
+        {
+          "at": 144,
+          "type": "cone"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 974,
+    "red": 0,
+    "contact": false,
+    "wait": 2.9,
+    "stat": null,
+    "aeb": 0,
+    "stops": 1
+  },
+  {
+    "j": 9,
+    "config": {
+      "zone": 2,
+      "weather": "night",
+      "traffic": "Normal",
+      "limit": 35,
+      "events": [
+        {
+          "at": 1,
+          "type": "cone"
+        },
+        {
+          "at": 17,
+          "type": "cycle"
+        },
+        {
+          "at": 36,
+          "type": "cut"
+        },
+        {
+          "at": 48,
+          "type": "walk"
+        },
+        {
+          "at": 66,
+          "type": "walk"
+        },
+        {
+          "at": 80,
+          "type": "cone"
+        },
+        {
+          "at": 92,
+          "type": "brake"
+        },
+        {
+          "at": 102,
+          "type": "box"
+        },
+        {
+          "at": 124,
+          "type": "cut"
+        },
+        {
+          "at": 142,
+          "type": "brake"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 953,
+    "red": 0,
+    "contact": false,
+    "wait": 0.8,
+    "stat": null,
+    "aeb": 0,
+    "stops": 0
+  },
+  {
+    "j": 10,
+    "config": {
+      "zone": 4,
+      "weather": "sun",
+      "traffic": "Light",
+      "limit": 50,
+      "events": [
+        {
+          "at": 1,
+          "type": "block"
+        },
+        {
+          "at": 26,
+          "type": "walk"
+        },
+        {
+          "at": 49,
+          "type": "block"
+        },
+        {
+          "at": 67,
+          "type": "cycle"
+        },
+        {
+          "at": 81,
+          "type": "walk"
+        },
+        {
+          "at": 97,
+          "type": "cut"
+        },
+        {
+          "at": 111,
+          "type": "cone"
+        },
+        {
+          "at": 126,
+          "type": "cycle"
+        },
+        {
+          "at": 138,
+          "type": "box"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 1325,
+    "red": 0,
+    "contact": false,
+    "wait": 9.2,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 11,
+    "config": {
+      "zone": 6,
+      "weather": "dusk",
+      "traffic": "Busy",
+      "limit": 40,
+      "events": [
+        {
+          "at": 1,
+          "type": "block"
+        },
+        {
+          "at": 19,
+          "type": "block"
+        },
+        {
+          "at": 29,
+          "type": "walk"
+        },
+        {
+          "at": 53,
+          "type": "brake"
+        },
+        {
+          "at": 63,
+          "type": "cone"
+        },
+        {
+          "at": 81,
+          "type": "light"
+        },
+        {
+          "at": 96,
+          "type": "box"
+        },
+        {
+          "at": 116,
+          "type": "brake"
+        },
+        {
+          "at": 135,
+          "type": "walk"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 1056,
+    "red": 0,
+    "contact": false,
+    "wait": 14.5,
+    "stat": null,
+    "aeb": 0,
+    "stops": 1
+  },
+  {
+    "j": 12,
+    "config": {
+      "zone": 0,
+      "weather": "rain",
+      "traffic": "Normal",
+      "limit": 30,
+      "events": [
+        {
+          "at": 1,
+          "type": "brake"
+        },
+        {
+          "at": 11,
+          "type": "cut"
+        },
+        {
+          "at": 25,
+          "type": "box"
+        },
+        {
+          "at": 39,
+          "type": "walk"
+        },
+        {
+          "at": 62,
+          "type": "cone"
+        },
+        {
+          "at": 82,
+          "type": "brake"
+        },
+        {
+          "at": 98,
+          "type": "cut"
+        },
+        {
+          "at": 123,
+          "type": "block"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 730,
+    "red": 0,
+    "contact": false,
+    "wait": 7,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 13,
+    "config": {
+      "zone": 2,
+      "weather": "fog",
+      "traffic": "Light",
+      "limit": 45,
+      "events": [
+        {
+          "at": 1,
+          "type": "brake"
+        },
+        {
+          "at": 20,
+          "type": "box"
+        },
+        {
+          "at": 38,
+          "type": "cut"
+        },
+        {
+          "at": 58,
+          "type": "cycle"
+        },
+        {
+          "at": 77,
+          "type": "cone"
+        },
+        {
+          "at": 98,
+          "type": "box"
+        },
+        {
+          "at": 116,
+          "type": "cone"
+        },
+        {
+          "at": 129,
+          "type": "walk"
+        },
+        {
+          "at": 145,
+          "type": "cycle"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 793,
+    "red": 0,
+    "contact": false,
+    "wait": 3.2,
+    "stat": null,
+    "aeb": 0,
+    "stops": 1
+  },
+  {
+    "j": 14,
+    "config": {
+      "zone": 4,
+      "weather": "night",
+      "traffic": "Busy",
+      "limit": 35,
+      "events": [
+        {
+          "at": 1,
+          "type": "cut"
+        },
+        {
+          "at": 13,
+          "type": "walk"
+        },
+        {
+          "at": 35,
+          "type": "block"
+        },
+        {
+          "at": 61,
+          "type": "brake"
+        },
+        {
+          "at": 76,
+          "type": "block"
+        },
+        {
+          "at": 99,
+          "type": "cone"
+        },
+        {
+          "at": 118,
+          "type": "light"
+        },
+        {
+          "at": 136,
+          "type": "box"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 851,
+    "red": 0,
+    "contact": false,
+    "wait": 10.4,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 15,
+    "config": {
+      "zone": 6,
+      "weather": "sun",
+      "traffic": "Normal",
+      "limit": 50,
+      "events": [
+        {
+          "at": 1,
+          "type": "cycle"
+        },
+        {
+          "at": 22,
+          "type": "block"
+        },
+        {
+          "at": 32,
+          "type": "walk"
+        },
+        {
+          "at": 47,
+          "type": "walk"
+        },
+        {
+          "at": 58,
+          "type": "block"
+        },
+        {
+          "at": 83,
+          "type": "cycle"
+        },
+        {
+          "at": 104,
+          "type": "cut"
+        },
+        {
+          "at": 128,
+          "type": "cycle"
+        },
+        {
+          "at": 140,
+          "type": "block"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 1294,
+    "red": 0,
+    "contact": false,
+    "wait": 5,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 16,
+    "config": {
+      "zone": 0,
+      "weather": "dusk",
+      "traffic": "Light",
+      "limit": 40,
+      "events": [
+        {
+          "at": 1,
+          "type": "cycle"
+        },
+        {
+          "at": 15,
+          "type": "cut"
+        },
+        {
+          "at": 29,
+          "type": "box"
+        },
+        {
+          "at": 50,
+          "type": "box"
+        },
+        {
+          "at": 73,
+          "type": "block"
+        },
+        {
+          "at": 83,
+          "type": "walk"
+        },
+        {
+          "at": 105,
+          "type": "block"
+        },
+        {
+          "at": 117,
+          "type": "brake"
+        },
+        {
+          "at": 136,
+          "type": "cut"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 1099,
+    "red": 0,
+    "contact": false,
+    "wait": 12.3,
+    "stat": null,
+    "aeb": 0,
+    "stops": 1
+  },
+  {
+    "j": 17,
+    "config": {
+      "zone": 2,
+      "weather": "rain",
+      "traffic": "Busy",
+      "limit": 30,
+      "events": [
+        {
+          "at": 1,
+          "type": "box"
+        },
+        {
+          "at": 24,
+          "type": "box"
+        },
+        {
+          "at": 42,
+          "type": "cut"
+        },
+        {
+          "at": 53,
+          "type": "brake"
+        },
+        {
+          "at": 72,
+          "type": "brake"
+        },
+        {
+          "at": 84,
+          "type": "brake"
+        },
+        {
+          "at": 107,
+          "type": "light"
+        },
+        {
+          "at": 124,
+          "type": "block"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 576,
+    "red": 0,
+    "contact": false,
+    "wait": 13.9,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 18,
+    "config": {
+      "zone": 4,
+      "weather": "fog",
+      "traffic": "Normal",
+      "limit": 45,
+      "events": [
+        {
+          "at": 1,
+          "type": "box"
+        },
+        {
+          "at": 17,
+          "type": "walk"
+        },
+        {
+          "at": 39,
+          "type": "block"
+        },
+        {
+          "at": 56,
+          "type": "walk"
+        },
+        {
+          "at": 71,
+          "type": "brake"
+        },
+        {
+          "at": 84,
+          "type": "light"
+        },
+        {
+          "at": 109,
+          "type": "cycle"
+        },
+        {
+          "at": 131,
+          "type": "walk"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 741,
+    "red": 0,
+    "contact": false,
+    "wait": 15.2,
+    "stat": null,
+    "aeb": 0,
+    "stops": 3
+  },
+  {
+    "j": 19,
+    "config": {
+      "zone": 6,
+      "weather": "night",
+      "traffic": "Light",
+      "limit": 35,
+      "events": [
+        {
+          "at": 1,
+          "type": "light"
+        },
+        {
+          "at": 26,
+          "type": "block"
+        },
+        {
+          "at": 52,
+          "type": "walk"
+        },
+        {
+          "at": 75,
+          "type": "box"
+        },
+        {
+          "at": 86,
+          "type": "brake"
+        },
+        {
+          "at": 101,
+          "type": "block"
+        },
+        {
+          "at": 127,
+          "type": "brake"
+        },
+        {
+          "at": 137,
+          "type": "light"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 1042,
+    "red": 0,
+    "contact": false,
+    "wait": 7.2,
+    "stat": null,
+    "aeb": 0,
+    "stops": 1
+  },
+  {
+    "j": 20,
+    "config": {
+      "zone": 0,
+      "weather": "sun",
+      "traffic": "Busy",
+      "limit": 50,
+      "events": [
+        {
+          "at": 1,
+          "type": "light"
+        },
+        {
+          "at": 19,
+          "type": "cut"
+        },
+        {
+          "at": 32,
+          "type": "box"
+        },
+        {
+          "at": 44,
+          "type": "brake"
+        },
+        {
+          "at": 68,
+          "type": "cut"
+        },
+        {
+          "at": 85,
+          "type": "cycle"
+        },
+        {
+          "at": 96,
+          "type": "walk"
+        },
+        {
+          "at": 111,
+          "type": "cycle"
+        },
+        {
+          "at": 124,
+          "type": "cycle"
+        },
+        {
+          "at": 135,
+          "type": "cycle"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 814,
+    "red": 0,
+    "contact": false,
+    "wait": 12.7,
+    "stat": null,
+    "aeb": 0,
+    "stops": 4
+  },
+  {
+    "j": 21,
+    "config": {
+      "zone": 2,
+      "weather": "dusk",
+      "traffic": "Normal",
+      "limit": 40,
+      "events": [
+        {
+          "at": 1,
+          "type": "walk"
+        },
+        {
+          "at": 11,
+          "type": "box"
+        },
+        {
+          "at": 28,
+          "type": "cut"
+        },
+        {
+          "at": 46,
+          "type": "cone"
+        },
+        {
+          "at": 66,
+          "type": "cut"
+        },
+        {
+          "at": 85,
+          "type": "cone"
+        },
+        {
+          "at": 97,
+          "type": "box"
+        },
+        {
+          "at": 117,
+          "type": "cut"
+        },
+        {
+          "at": 137,
+          "type": "light"
+        }
+      ]
+    },
+    "skipped": 2,
+    "steps": 9600,
+    "meters": 852,
+    "red": 0,
+    "contact": false,
+    "wait": 13.2,
+    "stat": null,
+    "aeb": 0,
+    "stops": 1
+  },
+  {
+    "j": 22,
+    "config": {
+      "zone": 4,
+      "weather": "rain",
+      "traffic": "Light",
+      "limit": 30,
+      "events": [
+        {
+          "at": 1,
+          "type": "walk"
+        },
+        {
+          "at": 20,
+          "type": "walk"
+        },
+        {
+          "at": 42,
+          "type": "block"
+        },
+        {
+          "at": 67,
+          "type": "box"
+        },
+        {
+          "at": 83,
+          "type": "cut"
+        },
+        {
+          "at": 104,
+          "type": "cut"
+        },
+        {
+          "at": 117,
+          "type": "brake"
+        },
+        {
+          "at": 142,
+          "type": "block"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 731,
+    "red": 0,
+    "contact": false,
+    "wait": 6.4,
+    "stat": null,
+    "aeb": 0,
+    "stops": 1
+  },
+  {
+    "j": 23,
+    "config": {
+      "zone": 6,
+      "weather": "fog",
+      "traffic": "Busy",
+      "limit": 45,
+      "events": [
+        {
+          "at": 1,
+          "type": "cone"
+        },
+        {
+          "at": 13,
+          "type": "block"
+        },
+        {
+          "at": 39,
+          "type": "walk"
+        },
+        {
+          "at": 53,
+          "type": "brake"
+        },
+        {
+          "at": 65,
+          "type": "cycle"
+        },
+        {
+          "at": 88,
+          "type": "light"
+        },
+        {
+          "at": 103,
+          "type": "cone"
+        },
+        {
+          "at": 116,
+          "type": "walk"
+        },
+        {
+          "at": 133,
+          "type": "cut"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 786,
+    "red": 0,
+    "contact": false,
+    "wait": 10.8,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 24,
+    "config": {
+      "zone": 0,
+      "weather": "night",
+      "traffic": "Normal",
+      "limit": 35,
+      "events": [
+        {
+          "at": 1,
+          "type": "block"
+        },
+        {
+          "at": 22,
+          "type": "cycle"
+        },
+        {
+          "at": 35,
+          "type": "box"
+        },
+        {
+          "at": 55,
+          "type": "cone"
+        },
+        {
+          "at": 80,
+          "type": "cycle"
+        },
+        {
+          "at": 104,
+          "type": "brake"
+        },
+        {
+          "at": 120,
+          "type": "box"
+        },
+        {
+          "at": 138,
+          "type": "light"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 1034,
+    "red": 0,
+    "contact": false,
+    "wait": 9.2,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 25,
+    "config": {
+      "zone": 2,
+      "weather": "sun",
+      "traffic": "Light",
+      "limit": 50,
+      "events": [
+        {
+          "at": 1,
+          "type": "block"
+        },
+        {
+          "at": 15,
+          "type": "light"
+        },
+        {
+          "at": 32,
+          "type": "cut"
+        },
+        {
+          "at": 58,
+          "type": "box"
+        },
+        {
+          "at": 79,
+          "type": "cycle"
+        },
+        {
+          "at": 105,
+          "type": "box"
+        },
+        {
+          "at": 123,
+          "type": "cut"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 1198,
+    "red": 0,
+    "contact": false,
+    "wait": 9.4,
+    "stat": null,
+    "aeb": 0,
+    "stops": 1
+  },
+  {
+    "j": 26,
+    "config": {
+      "zone": 4,
+      "weather": "dusk",
+      "traffic": "Busy",
+      "limit": 40,
+      "events": [
+        {
+          "at": 1,
+          "type": "brake"
+        },
+        {
+          "at": 24,
+          "type": "cone"
+        },
+        {
+          "at": 45,
+          "type": "block"
+        },
+        {
+          "at": 61,
+          "type": "cut"
+        },
+        {
+          "at": 78,
+          "type": "box"
+        },
+        {
+          "at": 89,
+          "type": "cone"
+        },
+        {
+          "at": 108,
+          "type": "cone"
+        },
+        {
+          "at": 120,
+          "type": "cut"
+        },
+        {
+          "at": 140,
+          "type": "brake"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 1122,
+    "red": 0,
+    "contact": false,
+    "wait": 0.8,
+    "stat": null,
+    "aeb": 0,
+    "stops": 0
+  },
+  {
+    "j": 27,
+    "config": {
+      "zone": 6,
+      "weather": "rain",
+      "traffic": "Normal",
+      "limit": 30,
+      "events": [
+        {
+          "at": 1,
+          "type": "brake"
+        },
+        {
+          "at": 17,
+          "type": "brake"
+        },
+        {
+          "at": 42,
+          "type": "walk"
+        },
+        {
+          "at": 64,
+          "type": "cone"
+        },
+        {
+          "at": 77,
+          "type": "box"
+        },
+        {
+          "at": 90,
+          "type": "cycle"
+        },
+        {
+          "at": 110,
+          "type": "light"
+        },
+        {
+          "at": 127,
+          "type": "block"
+        },
+        {
+          "at": 137,
+          "type": "cycle"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 664,
+    "red": 0,
+    "contact": false,
+    "wait": 13.9,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 28,
+    "config": {
+      "zone": 0,
+      "weather": "fog",
+      "traffic": "Light",
+      "limit": 45,
+      "events": [
+        {
+          "at": 1,
+          "type": "cut"
+        },
+        {
+          "at": 26,
+          "type": "cycle"
+        },
+        {
+          "at": 38,
+          "type": "box"
+        },
+        {
+          "at": 49,
+          "type": "box"
+        },
+        {
+          "at": 75,
+          "type": "box"
+        },
+        {
+          "at": 90,
+          "type": "walk"
+        },
+        {
+          "at": 112,
+          "type": "cycle"
+        },
+        {
+          "at": 134,
+          "type": "cone"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 763,
+    "red": 0,
+    "contact": false,
+    "wait": 0.2,
+    "stat": null,
+    "aeb": 0,
+    "stops": 0
+  },
+  {
+    "j": 29,
+    "config": {
+      "zone": 2,
+      "weather": "night",
+      "traffic": "Busy",
+      "limit": 35,
+      "events": [
+        {
+          "at": 1,
+          "type": "cut"
+        },
+        {
+          "at": 19,
+          "type": "light"
+        },
+        {
+          "at": 36,
+          "type": "brake"
+        },
+        {
+          "at": 53,
+          "type": "cut"
+        },
+        {
+          "at": 75,
+          "type": "light"
+        },
+        {
+          "at": 91,
+          "type": "brake"
+        },
+        {
+          "at": 114,
+          "type": "block"
+        },
+        {
+          "at": 124,
+          "type": "light"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 652,
+    "red": 0,
+    "contact": false,
+    "wait": 12.6,
+    "stat": null,
+    "aeb": 0,
+    "stops": 3
+  },
+  {
+    "j": 30,
+    "config": {
+      "zone": 4,
+      "weather": "sun",
+      "traffic": "Normal",
+      "limit": 50,
+      "events": [
+        {
+          "at": 1,
+          "type": "cycle"
+        },
+        {
+          "at": 11,
+          "type": "cone"
+        },
+        {
+          "at": 32,
+          "type": "cone"
+        },
+        {
+          "at": 55,
+          "type": "cone"
+        },
+        {
+          "at": 73,
+          "type": "light"
+        },
+        {
+          "at": 91,
+          "type": "box"
+        },
+        {
+          "at": 116,
+          "type": "walk"
+        },
+        {
+          "at": 131,
+          "type": "cycle"
+        },
+        {
+          "at": 145,
+          "type": "cut"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 1190,
+    "red": 0,
+    "contact": false,
+    "wait": 22.8,
+    "stat": null,
+    "aeb": 0,
+    "stops": 3
+  },
+  {
+    "j": 31,
+    "config": {
+      "zone": 6,
+      "weather": "dusk",
+      "traffic": "Light",
+      "limit": 40,
+      "events": [
+        {
+          "at": 1,
+          "type": "box"
+        },
+        {
+          "at": 20,
+          "type": "brake"
+        },
+        {
+          "at": 45,
+          "type": "light"
+        },
+        {
+          "at": 58,
+          "type": "light"
+        },
+        {
+          "at": 72,
+          "type": "light"
+        },
+        {
+          "at": 92,
+          "type": "block"
+        },
+        {
+          "at": 118,
+          "type": "cycle"
+        },
+        {
+          "at": 138,
+          "type": "cut"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 913,
+    "red": 0,
+    "contact": false,
+    "wait": 18,
+    "stat": null,
+    "aeb": 0,
+    "stops": 2
+  },
+  {
+    "j": 32,
+    "config": {
+      "zone": 0,
+      "weather": "rain",
+      "traffic": "Busy",
+      "limit": 30,
+      "events": [
+        {
+          "at": 1,
+          "type": "box"
+        },
+        {
+          "at": 13,
+          "type": "cycle"
+        },
+        {
+          "at": 25,
+          "type": "cycle"
+        },
+        {
+          "at": 44,
+          "type": "cut"
+        },
+        {
+          "at": 54,
+          "type": "walk"
+        },
+        {
+          "at": 76,
+          "type": "cycle"
+        },
+        {
+          "at": 86,
+          "type": "brake"
+        },
+        {
+          "at": 111,
+          "type": "block"
+        },
+        {
+          "at": 122,
+          "type": "cone"
+        },
+        {
+          "at": 133,
+          "type": "block"
+        },
+        {
+          "at": 145,
+          "type": "walk"
+        }
+      ]
+    },
+    "skipped": 3,
+    "steps": 9600,
+    "meters": 703,
+    "red": 0,
+    "contact": false,
+    "wait": 5,
+    "stat": null,
+    "aeb": 0,
+    "stops": 3
+  },
+  {
+    "j": 33,
+    "config": {
+      "zone": 2,
+      "weather": "fog",
+      "traffic": "Normal",
+      "limit": 45,
+      "events": [
+        {
+          "at": 1,
+          "type": "light"
+        },
+        {
+          "at": 22,
+          "type": "light"
+        },
+        {
+          "at": 38,
+          "type": "brake"
+        },
+        {
+          "at": 63,
+          "type": "cone"
+        },
+        {
+          "at": 86,
+          "type": "walk"
+        },
+        {
+          "at": 110,
+          "type": "walk"
+        },
+        {
+          "at": 122,
+          "type": "walk"
+        },
+        {
+          "at": 135,
+          "type": "cone"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 668,
+    "red": 0,
+    "contact": false,
+    "wait": 21.6,
+    "stat": null,
+    "aeb": 0,
+    "stops": 3
+  },
+  {
+    "j": 34,
+    "config": {
+      "zone": 4,
+      "weather": "night",
+      "traffic": "Light",
+      "limit": 35,
+      "events": [
+        {
+          "at": 1,
+          "type": "light"
+        },
+        {
+          "at": 15,
+          "type": "cone"
+        },
+        {
+          "at": 35,
+          "type": "cone"
+        },
+        {
+          "at": 49,
+          "type": "light"
+        },
+        {
+          "at": 68,
+          "type": "walk"
+        },
+        {
+          "at": 94,
+          "type": "cut"
+        },
+        {
+          "at": 107,
+          "type": "box"
+        },
+        {
+          "at": 125,
+          "type": "light"
+        }
+      ]
+    },
+    "skipped": 0,
+    "steps": 9600,
+    "meters": 843,
+    "red": 0,
+    "contact": false,
+    "wait": 12,
+    "stat": null,
+    "aeb": 0,
+    "stops": 4
+  },
+  {
+    "j": 35,
+    "config": {
+      "zone": 6,
+      "weather": "sun",
+      "traffic": "Busy",
+      "limit": 50,
+      "events": [
+        {
+          "at": 1,
+          "type": "walk"
+        },
+        {
+          "at": 24,
+          "type": "brake"
+        },
+        {
+          "at": 48,
+          "type": "light"
+        },
+        {
+          "at": 68,
+          "type": "cut"
+        },
+        {
+          "at": 83,
+          "type": "cone"
+        },
+        {
+          "at": 93,
+          "type": "light"
+        },
+        {
+          "at": 108,
+          "type": "brake"
+        },
+        {
+          "at": 131,
+          "type": "box"
+        }
+      ]
+    },
+    "skipped": 1,
+    "steps": 9600,
+    "meters": 849,
+    "red": 0,
+    "contact": false,
+    "wait": 12.3,
+    "stat": null,
+    "aeb": 0,
+    "stops": 4
+  }
+]

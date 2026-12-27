@@ -1,0 +1,44 @@
+{
+  "zone": 0,
+  "weather": "fog",
+  "traffic": "Busy",
+  "limit": 45,
+  "events": [
+    {
+      "at": 1,
+      "type": "cone"
+    },
+    {
+      "at": 24,
+      "type": "brake"
+    },
+    {
+      "at": 39,
+      "type": "box"
+    },
+    {
+      "at": 62,
+      "type": "block"
+    },
+    {
+      "at": 84,
+      "type": "walk"
+    },
+    {
+      "at": 96,
+      "type": "box"
+    },
+    {
+      "at": 107,
+      "type": "cycle"
+    },
+    {
+      "at": 129,
+      "type": "walk"
+    },
+    {
+      "at": 144,
+      "type": "cone"
+    }
+  ]
+}

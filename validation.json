@@ -1,0 +1,185 @@
+{
+  "runs": [
+    {
+      "scenario": "Coastal cruise",
+      "seconds": 600,
+      "meters": 4525,
+      "contacts": 0,
+      "redLightsCrossed": 0,
+      "stops": 5,
+      "passes": 4,
+      "maxWait": 11.3,
+      "minGap": 2.92,
+      "response": [
+        "Lane keeping",
+        "Yielding to pedestrian"
+      ],
+      "netWh": 666,
+      "recoveredWh": 543
+    },
+    {
+      "scenario": "Pedestrian crossing",
+      "seconds": 600,
+      "meters": 5399,
+      "contacts": 0,
+      "redLightsCrossed": 0,
+      "stops": 11,
+      "passes": 4,
+      "maxWait": 11.6,
+      "minGap": 3.11,
+      "response": [
+        "Lane keeping",
+        "Yielding to pedestrian",
+        "Stopping at light",
+        "Waiting for green"
+      ],
+      "netWh": 873,
+      "recoveredWh": 723
+    },
+    {
+      "scenario": "Lane closure",
+      "seconds": 600,
+      "meters": 5414,
+      "contacts": 0,
+      "redLightsCrossed": 0,
+      "stops": 7,
+      "passes": 7,
+      "maxWait": 11.3,
+      "minGap": 3.13,
+      "response": [
+        "Changing lane left",
+        "Lane keeping",
+        "Changing lane right"
+      ],
+      "netWh": 746,
+      "recoveredWh": 579
+    },
+    {
+      "scenario": "Sudden braking",
+      "seconds": 600,
+      "meters": 5320,
+      "contacts": 0,
+      "redLightsCrossed": 0,
+      "stops": 10,
+      "passes": 6,
+      "maxWait": 11.3,
+      "minGap": 3.31,
+      "response": [
+        "Following vehicle",
+        "Lead vehicle braking",
+        "Waiting for traffic"
+      ],
+      "netWh": 795,
+      "recoveredWh": 719
+    },
+    {
+      "scenario": "Red light",
+      "seconds": 600,
+      "meters": 5056,
+      "contacts": 0,
+      "redLightsCrossed": 0,
+      "stops": 7,
+      "passes": 7,
+      "maxWait": 9.9,
+      "minGap": 3.12,
+      "response": [
+        "Lane keeping",
+        "Stopping at light",
+        "Waiting for green"
+      ],
+      "netWh": 759,
+      "recoveredWh": 673
+    },
+    {
+      "scenario": "Rainy commute",
+      "seconds": 600,
+      "meters": 4226,
+      "contacts": 0,
+      "redLightsCrossed": 0,
+      "stops": 7,
+      "passes": 6,
+      "maxWait": 5.9,
+      "minGap": 2.25,
+      "response": [
+        "Following vehicle"
+      ],
+      "netWh": 757,
+      "recoveredWh": 395
+    },
+    {
+      "scenario": "Night drive",
+      "seconds": 600,
+      "meters": 5192,
+      "contacts": 0,
+      "redLightsCrossed": 0,
+      "stops": 6,
+      "passes": 8,
+      "maxWait": 10.8,
+      "minGap": 2.78,
+      "response": [
+        "Changing lane left",
+        "Following cyclist",
+        "Lane keeping",
+        "Stopping at light",
+        "Following vehicle",
+        "Changing lane right",
+        "Waiting for traffic"
+      ],
+      "netWh": 814,
+      "recoveredWh": 527
+    },
+    {
+      "scenario": "Low visibility",
+      "seconds": 600,
+      "meters": 3646,
+      "contacts": 0,
+      "redLightsCrossed": 0,
+      "stops": 5,
+      "passes": 6,
+      "maxWait": 12.2,
+      "minGap": 3.43,
+      "response": [
+        "Changing lane left",
+        "Lane keeping",
+        "Changing lane right"
+      ],
+      "netWh": 506,
+      "recoveredWh": 285
+    }
+  ],
+  "routes": [
+    {
+      "destination": "Marina Pier",
+      "time": 22.7,
+      "error": 0,
+      "velocity": 0
+    },
+    {
+      "destination": "Art Museum",
+      "time": 16.23,
+      "error": 0,
+      "velocity": 0
+    },
+    {
+      "destination": "Central Plaza",
+      "time": 7.17,
+      "error": 0,
+      "velocity": 0
+    },
+    {
+      "destination": "Palm Gardens",
+      "time": 21.85,
+      "error": 0,
+      "velocity": 0
+    }
+  ],
+  "controls": [
+    "Manual steering",
+    "Throttle",
+    "Emergency stop and release",
+    "Regeneration",
+    "Pause",
+    "Restart",
+    "Automatic braking in manual mode"
+  ]
+}

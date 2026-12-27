@@ -1,0 +1,40 @@
+{
+  "zone": 2,
+  "weather": "sun",
+  "traffic": "Busy",
+  "limit": 50,
+  "events": [
+    {
+      "at": 1,
+      "type": "light"
+    },
+    {
+      "at": 13,
+      "type": "cycle"
+    },
+    {
+      "at": 32,
+      "type": "cut"
+    },
+    {
+      "at": 53,
+      "type": "block"
+    },
+    {
+      "at": 70,
+      "type": "light"
+    },
+    {
+      "at": 94,
+      "type": "cut"
+    },
+    {
+      "at": 118,
+      "type": "cycle"
+    },
+    {
+      "at": 142,
+      "type": "cycle"
+    }
+  ]
+}

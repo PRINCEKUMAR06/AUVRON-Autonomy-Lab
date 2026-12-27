@@ -1,0 +1,44 @@
+{
+  "zone": 0,
+  "weather": "dusk",
+  "traffic": "Light",
+  "limit": 40,
+  "events": [
+    {
+      "at": 1,
+      "type": "cycle"
+    },
+    {
+      "at": 15,
+      "type": "cut"
+    },
+    {
+      "at": 29,
+      "type": "box"
+    },
+    {
+      "at": 50,
+      "type": "box"
+    },
+    {
+      "at": 73,
+      "type": "block"
+    },
+    {
+      "at": 83,
+      "type": "walk"
+    },
+    {
+      "at": 105,
+      "type": "block"
+    },
+    {
+      "at": 117,
+      "type": "brake"
+    },
+    {
+      "at": 136,
+      "type": "cut"
+    }
+  ]
+}

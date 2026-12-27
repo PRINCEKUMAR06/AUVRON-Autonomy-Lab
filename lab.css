@@ -1,0 +1,22 @@
+#lab{font-size:13px}.labGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.labGrid label{font-size:12px;font-weight:530;color:#b3c0cc;min-width:0}
+#lab select,#lab input[type=number]{font:500 13px Inter;color:#f5fcff;background:#1a2935;border-radius:9px;border:1px solid #ffffff21;padding:9px 10px;width:100%;user-select:auto}
+#lab select{cursor:pointer}#lab select:focus-visible{outline:1px solid var(--a)}
+.labGrid select,.labGrid input{display:block;height:39px;margin-top:5px}
+.labTitle{font-size:14px;font-weight:550;border-top:1px solid #ffffff24;padding-top:14px;margin-top:19px}
+#addStep,#lab .labFiles button{color:var(--a);padding:5px 8px;font-size:12.5px;border-radius:7px}
+#lab .labFiles{display:flex;gap:11px;margin:0 -7px}#lab .labFiles button{color:#e5ebef}#lab i svg{width:16px;height:16px}
+.timed{display:grid;grid-template-columns:70px 20px 1fr 26px;align-items:center;gap:5px;margin:7px 0}
+.timed button{padding:6px;border-radius:8px}.timed span{color:#a3b1c2}
+#lab #labError{font-size:12px;color:var(--red)}
+#bigmap{height:clamp(196px,41cqh,410px)}
+#places{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#places button{font-size:12px;font-weight:550;background:#ffffff0a;padding:10px;border-radius:11px;justify-content:flex-start;text-align:left}
+#places button span{background:var(--a);color:#0a242b;border-radius:50%;display:grid;place-items:center;width:20px;height:20px;font-weight:680}
+#places button small{display:block;color:#b2c1cd;font-size:11px;font-weight:490;margin-top:3px}
+#places button.selected span{background:var(--amber)}#places button:hover{background:#ffffff24}
+#continueDrive{position:absolute;top:25%;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:5;padding:12px 17px;font-size:13px;border-radius:16px;background:#16222aef}
+#continueDrive i,#continueDrive b{color:var(--a)}
+@media(max-width:400px){#places button{font-size:11px;gap:5px;padding:9px 6px}}
+
+#lab .primary i{margin-right:2px}
+#menu .newDrive{color:var(--a)}@media(max-width:430px){#modal{padding:16px}.labGrid{gap:8px}.timed{grid-template-columns:63px 13px 1fr 23px}#lab select,#lab input[type=number]{padding-inline:6px;font-size:12px}}
