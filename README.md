@@ -2,6 +2,14 @@
 
 Auvron is an offline 3D driving prototype for a fictional battery-electric fastback. The application opens directly into an autonomous drive. All vehicle readings and road users are simulated.
 
+## Live demo and source
+
+- **Open the simulator website:** [AUVRON Autonomous Driving Simulator](https://princekumar06.github.io/AUVRON-Autonomy-Lab/Auvron.html)
+- **View the HTML source:** [Auvron.html](https://github.com/PRINCEKUMAR06/AUVRON-Autonomy-Lab/blob/main/Auvron.html)
+- **Original drive demonstration video (MP4):** [Auvron-drive.mp4](https://raw.githubusercontent.com/PRINCEKUMAR06/AUVRON-Autonomy-Lab/main/Auvron-drive.mp4)
+
+The video link uses the original MP4 filename and will work once `Auvron-drive.mp4` is present in the repository root. Keep the original file; do not replace it with a lower-quality compressed copy.
+
 ## Open the simulator
 
 Open **Auvron.html** in a recent version of Chrome or Edge with WebGL 2 and hardware acceleration enabled. The file includes the renderer, assets, audio, and simulation. No internet connection, server, or account is required.
